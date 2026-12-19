@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amber Sky — Golden-Hour Flight</title>
+<meta name="description" content="A cinematic pseudo-3D flight game: 8 missions, 4 aircraft, golden-hour terrain, lit instruments, storm and night flying. No downloads, no network.">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #1a120b;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  #game {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    display: block; touch-action: none; cursor: crosshair;
+    background: linear-gradient(#2b1c3f, #b3541e);
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  #fallback {
+    position: fixed; inset: auto 12px 12px 12px; z-index: 5;
+    color: #ffe9c9; background: rgba(20, 12, 6, 0.72);
+    border: 1px solid rgba(255, 190, 110, 0.45); border-radius: 10px;
+    padding: 10px 14px; font-size: 14px; line-height: 1.45;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Amber Sky flight game. Fly with W A S D or arrow keys, throttle with Shift and Ctrl, camera with C, pause with P."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="fallback">Amber Sky needs JavaScript and a canvas-capable desktop browser. Enable JavaScript, then reload — the whole game runs locally with no network requests.</div>
+<script>
+  // If the module below fails to load, say so plainly instead of a blank sky.
+  window.__amberBootTimer = setTimeout(function () {
+    if (!window.__amberBooted) document.getElementById('fallback').style.display = 'block';
+  }, 4000);
+  window.addEventListener('error', function (event) {
+    var status = document.getElementById('status');
+    if (status) status.textContent = 'error: ' + (event.message || 'unknown');
+  });
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
